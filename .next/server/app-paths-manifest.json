@@ -1,0 +1,9 @@
+{
+  "/page": "app/page.js",
+  "/sign-up/[[...sign-up]]/page": "app/sign-up/[[...sign-up]]/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/sign-in/[[...sign-in]]/page": "app/sign-in/[[...sign-in]]/page.js",
+  "/api/students/route": "app/api/students/route.js",
+  "/admin/page": "app/admin/page.js",
+  "/api/students/[studentId]/allocate/route": "app/api/students/[studentId]/allocate/route.js"
+}

@@ -1,0 +1,42 @@
+CREATE TABLE IF NOT EXISTS "admins" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"clerk_id" varchar(255) NOT NULL,
+	"email" varchar(255) NOT NULL,
+	"name" varchar(255) NOT NULL,
+	"created_at" timestamp DEFAULT now(),
+	CONSTRAINT "admins_clerk_id_unique" UNIQUE("clerk_id"),
+	CONSTRAINT "admins_email_unique" UNIQUE("email")
+);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS "students" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"clerk_id" varchar(255) NOT NULL,
+	"first_name" varchar(100) NOT NULL,
+	"last_name" varchar(100) NOT NULL,
+	"email" varchar(255) NOT NULL,
+	"phone" varchar(20) NOT NULL,
+	"date_of_birth" varchar(20) NOT NULL,
+	"address" text NOT NULL,
+	"math_hs" integer NOT NULL,
+	"science_hs" integer NOT NULL,
+	"english_hs" integer NOT NULL,
+	"hindi_hs" integer NOT NULL,
+	"social_studies_hs" integer NOT NULL,
+	"physics" integer NOT NULL,
+	"chemistry" integer NOT NULL,
+	"math" integer NOT NULL,
+	"total_marks" integer NOT NULL,
+	"percentage" integer NOT NULL,
+	"first_choice" varchar(100) NOT NULL,
+	"second_choice" varchar(100) NOT NULL,
+	"allocated_branch" varchar(100),
+	"allocation_status" varchar(50) DEFAULT 'pending',
+	"branch_accepted" boolean DEFAULT false,
+	"payment_receipt_url" varchar(500),
+	"payment_verified" boolean DEFAULT false,
+	"offer_letter_generated" boolean DEFAULT false,
+	"created_at" timestamp DEFAULT now(),
+	"updated_at" timestamp DEFAULT now(),
+	CONSTRAINT "students_clerk_id_unique" UNIQUE("clerk_id"),
+	CONSTRAINT "students_email_unique" UNIQUE("email")
+);
